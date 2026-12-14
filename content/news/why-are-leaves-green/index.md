@@ -5,9 +5,6 @@ draft: false
 description: 'Leaves appear green because chlorophyll absorbs light for photosynthesis and reflects and transmits more green light.'
 topic: 'Plant science'
 author: 'Science Notes'
-illustration: 'leaves'
-illustrationAlt: 'Sunlight falling on a green leaf, with red and blue light absorbed and green light reflected'
-caption: 'A simplified illustration of how a leaf uses and reflects different wavelengths of light.'
 ---
 
 A leaf is a tiny solar-powered food factory. Using sunlight, water, and carbon dioxide, it produces sugars that help the plant grow. The green colour we see is closely linked to that work.
