@@ -1,0 +1,9 @@
+{{- $destination := .Destination -}}
+{{- $resource := .Page.Resources.GetMatch .Destination -}}
+{{- if $resource -}}
+  {{- $destination = $resource.RelPermalink -}}
+{{- else if not (urls.Parse .Destination).IsAbs -}}
+  {{- $destination = .Destination | relURL -}}
+{{- end -}}
+<img src="{{ $destination }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with $resource }} width="{{ .Width }}" height="{{ .Height }}"{{ end }} loading="lazy" decoding="async">
+

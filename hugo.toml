@@ -1,0 +1,37 @@
+baseURL = 'https://anand-raj.github.io/evaluate-hugo/'
+locale = 'en'
+title = 'Science Notes'
+timeZone = 'Asia/Kolkata'
+enableRobotsTXT = true
+summaryLength = 28
+disableKinds = ['taxonomy', 'term']
+
+[pagination]
+  pagerSize = 6
+
+[params]
+  description = 'A little curiosity. A clearer understanding. Read accessible stories about the science of our everyday world.'
+  tagline = 'Stay curious.'
+  repository = 'https://github.com/anand-raj/evaluate-hugo'
+  contactEmail = ''
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['$$', '$$'], ['\[', '\]']]
+    inline = [['\(', '\)']]
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+[outputs]
+  home = ['HTML', 'RSS']
+  section = ['HTML', 'RSS']
+
+[sitemap]
+  changeFreq = 'monthly'
+

@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{ $isNews := eq .Section "news" }}
+<article class="container single {{ if $isNews }}news-article{{ end }}">
+  <header class="article-header">
+    {{ if $isNews }}<a class="back-link" href="{{ "news/" | relURL }}">← All news</a><p class="eyebrow">{{ .Params.topic | default "Science" }}</p>{{ else }}<p class="eyebrow">Science Notes</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="article-deck">{{ . }}</p>{{ end }}
+    {{ if $isNews }}<div class="byline"><span>{{ .Params.author | default "Science Notes" }}</span><span aria-hidden="true">·</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time><span aria-hidden="true">·</span><span>{{ .ReadingTime }} min read</span></div>{{ end }}
+  </header>
+  {{ with .Params.illustration }}<figure class="article-illustration"><img src="{{ printf "images/%s.svg" . | relURL }}" width="640" height="400" alt="{{ $.Params.illustrationAlt }}">{{ with $.Params.caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}
+  {{ if and $isNews (gt .WordCount 400) }}<details class="contents"><summary>In this article</summary>{{ .TableOfContents }}</details>{{ end }}
+  <div class="prose">{{ .Content }}
+    {{ if eq .Layout "contact" }}
+    {{ with site.Params.contactEmail }}<p><a class="button" href="mailto:{{ . }}">Email Science Notes ↗</a></p>{{ else }}{{ with site.Params.repository }}<p><a class="button" href="{{ . }}/issues/new?title=Reader%20question">Send a question on GitHub ↗</a></p><p class="contact-note">A GitHub account is required. Questions are public, so please leave out personal or confidential information.</p>{{ else }}<p>Contact details will be added before the public launch.</p>{{ end }}{{ end }}
+    {{ end }}
+  </div>
+  {{ if $isNews }}<aside class="article-end"><p>Keep your curiosity going.</p><a class="text-link" href="{{ "news/" | relURL }}">Explore more news ↗</a></aside>{{ end }}
+</article>
+{{ end }}
+

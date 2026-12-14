@@ -1,0 +1,9 @@
+{{ define "main" }}
+<section class="container listing">
+  <div class="page-intro"><p class="eyebrow">The latest from Science Notes</p><h1>{{ .Title }}</h1><div class="intro-text">{{ .Content }}</div></div>
+  {{ $paginator := .Paginate .RegularPages.ByDate.Reverse }}
+  <div class="article-grid">{{ range $paginator.Pages }}{{ partial "card.html" . }}{{ end }}</div>
+  {{ if gt $paginator.TotalPages 1 }}<nav class="pagination" aria-label="News pages">{{ with $paginator.Prev }}<a href="{{ .URL }}">← Newer articles</a>{{ end }}<span>Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>{{ with $paginator.Next }}<a href="{{ .URL }}">Older articles →</a>{{ end }}</nav>{{ end }}
+</section>
+{{ end }}
+

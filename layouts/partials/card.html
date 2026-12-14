@@ -1,0 +1,10 @@
+<article class="article-card">
+  <a class="card-image" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ printf "images/%s.svg" (.Params.illustration | default "orbits") | relURL }}" width="640" height="400" alt="" loading="lazy">
+  </a>
+  <div class="card-meta"><span>{{ .Params.topic | default "Science" }}</span><span>{{ .ReadingTime }} min read</span></div>
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p>{{ .Description }}</p>
+  <div class="card-bottom"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time><a href="{{ .RelPermalink }}" aria-label="Read {{ .Title }}"><span aria-hidden="true">↗</span></a></div>
+</article>
+
